@@ -64,6 +64,14 @@ public final class ObjectAdapterTest {
   }
 
   @Test
+  public void toJsonCorrectlySerializesBooleanArrays() {
+    boolean[] bools = {true, false};
+    Moshi moshi = new Moshi.Builder().build();
+    JsonAdapter<boolean[]> adapter = moshi.adapter(boolean[].class);
+    assertThat(adapter.toJson(bools)).isEqualTo("[true,false]");
+  }
+
+  @Test
   public void toJsonJavaLangObject() {
     Moshi moshi = new Moshi.Builder().build();
     JsonAdapter<Object> adapter = moshi.adapter(Object.class);
